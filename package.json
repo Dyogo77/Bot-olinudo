@@ -1,0 +1,9 @@
+{
+  "name": "bot-olinudo",
+  "version": "1.0.0",
+  "scripts": { "start": "node index.js" },
+  "dependencies": {
+    "bedrock-protocol": "^3.40.0",
+    "express": "^4.19.2"
+  }
+}
