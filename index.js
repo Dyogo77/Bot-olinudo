@@ -2,7 +2,6 @@ const express = require('express');
 const bedrock = require('bedrock-protocol');
 
 const HOST = 'Dyogoooo.aternos.me';
-
 const PORT = 19132;
 const NICK = 'O Linudo';
 
@@ -16,11 +15,18 @@ function connect(){
   if (client) { try { client.close(); } catch {} client = null; }
   state = 'connecting'; log('🔌 Conectando (tentativa ' + (attempt + 1) + ')');
   try {
-    client = bedrock.createClient({ host: HOST, port: PORT, username: NICK, offline: true, raknetBackend: 'jsp-raknet', conLog: null });
+    client = bedrock.createClient({
+      host: HOST,
+      port: PORT,
+      username: NICK,
+      offline: true,
+      conLog: null,
+      // SEM forçar raknetBackend nem transport → o bedrock-protocol descobre sozinho (RakNet ou Nethernet)
+    });
   } catch (e) { log('❌ ' + e.message); return reconnect(); }
   lastHB = Date.now();
   if (cT) clearTimeout(cT);
-  cT = setTimeout(() => { if (state !== 'online') { log('⏳ demorou, reiniciando'); if (client) { try { client.close(); } catch {} } drop(); } }, 25000);
+  cT = setTimeout(() => { if (state !== 'online') { log('⏳ demorou, reiniciando'); if (client) { try { client.close(); } catch {} } drop(); } }, 30000);
   client.on('join', () => { state = 'online'; attempt = 0; since = Date.now(); lastHB = Date.now(); if (cT) { clearTimeout(cT); cT = null; } log('✅ ONLINE! AFK ativo'); });
   client.on('spawn', () => log('🌍 Spawnou'));
   client.on('heartbeat', () => { lastHB = Date.now(); });
