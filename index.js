@@ -1,7 +1,8 @@
 const express = require('express');
 const bedrock = require('bedrock-protocol');
 
-const HOST = 'Old1-TBHF.aternos.me';
+const HOST = 'Dyogoooo.aternos.me';
+
 const PORT = 19132;
 const NICK = 'O Linudo';
 
